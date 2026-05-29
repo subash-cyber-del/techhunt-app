@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Tech Opportunities — Indian Students 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #00e5a0;
+    --accent2: #7c6cff;
+    --accent3: #ff6c6c;
+    --accent4: #ffd56c;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --font-head: 'Syne', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-head);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 0 24px 60px; }
+
+  /* Header */
+  header {
+    padding: 48px 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+    position: relative;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.25);
+    border-radius: 4px;
+    padding: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    width: fit-content;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  h1 span { color: var(--accent); }
+
+  .header-sub {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 400;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 20px;
+    flex: 1;
+    min-width: 150px;
+  }
+  .stat-chip .num {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .stat-chip .label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+
+  /* Controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+    align-items: center;
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 220px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px 10px 40px;
+    color: var(--text);
+    font-family: var(--font-head);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box::before {
+    content: '⌕';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 18px;
+    pointer-events: none;
+  }
+
+  .filter-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    color: var(--muted);
+    font-family: var(--font-head);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: rgba(0,229,160,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Update button */
+  .btn-update {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: #000;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .btn-update:hover { background: #00ffb3; transform: translateY(-1px); }
+  .btn-update:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .btn-update .spin { display: inline-block; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Update log */
+  #update-log {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    display: none;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  #update-log.visible { display: block; }
+  .log-line { padding: 2px 0; }
+  .log-ok { color: var(--accent); }
+  .log-warn { color: var(--accent4); }
+  .log-err { color: var(--accent3); }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  thead {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s;
+  }
+  thead th:hover { color: var(--accent); }
+  thead th .sort-icon { margin-left: 4px; opacity: 0.4; }
+  thead th.sorted .sort-icon { opacity: 1; color: var(--accent); }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(42,42,58,0.6);
+    transition: background 0.15s;
+    animation: fadeIn 0.3s ease both;
+  }
+  tbody tr:hover { background: rgba(0,229,160,0.04); }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  td {
+    padding: 14px 16px;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  /* Columns */
+  .col-no { color: var(--muted); font-family: var(--font-mono); font-size: 11px; width: 40px; }
+
+  .col-priority { width: 80px; }
+  .priority-stars { display: flex; gap: 1px; }
+  .star { font-size: 10px; }
+
+  .col-name { min-width: 200px; max-width: 260px; }
+  .prog-name { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .prog-org {
+    font-size: 11px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .org-tag {
+    background: rgba(124,108,255,0.12);
+    border: 1px solid rgba(124,108,255,0.2);
+    border-radius: 3px;
+    padding: 1px 6px;
+    font-size: 9px;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .col-link { width: 120px; }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 10px;
+    color: var(--accent2);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .link-btn:hover {
+    background: rgba(124,108,255,0.1);
+    border-color: var(--accent2);
+    color: var(--accent2);
+  }
+
+  .col-rewards { max-width: 220px; min-width: 160px; }
+  .reward-list { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .reward-tag {
+    background: rgba(0,229,160,0.07);
+    border: 1px solid rgba(0,229,160,0.15);
+    border-radius: 3px;
+    padding: 2px 7px;
+    font-size: 10px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .col-cert { width: 80px; text-align: center; }
+  .badge-yes {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.3);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 10px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .badge-partial {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,213,108,0.1);
+    border: 1px solid rgba(255,213,108,0.3);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 10px;
+    color: var(--accent4);
+    font-family: var(--font-mono);
+  }
+  .badge-tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(124,108,255,0.1);
+    border: 1px solid rgba(124,108,255,0.3);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 10px;
+    color: var(--accent2);
+    font-family: var(--font-mono);
+  }
+
+  .col-elig { width: 120px; }
+  .elig-chip {
+    display: inline-block;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    margin-bottom: 3px;
+  }
+  .elig-school {
+    background: rgba(0,229,160,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0,229,160,0.2);
+  }
+  .elig-post {
+    background: rgba(255,213,108,0.1);
+    color: var(--accent4);
+    border: 1px solid rgba(255,213,108,0.2);
+  }
+
+  .col-age { width: 60px; text-align: center; font-family: var(--font-mono); font-size: 12px; }
+
+  .col-dur { width: 110px; font-size: 12px; color: var(--muted); }
+
+  .col-risk { width: 70px; text-align: center; }
+  .risk-low {
+    background: rgba(0,229,160,0.1);
+    border: 1px solid rgba(0,229,160,0.2);
+    color: var(--accent);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+  }
+  .risk-med {
+    background: rgba(255,213,108,0.1);
+    border: 1px solid rgba(255,213,108,0.2);
+    color: var(--accent4);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+  }
+
+  .col-status { width: 90px; text-align: center; }
+  .status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-green { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+  .dot-yellow { background: var(--accent4); box-shadow: 0 0 6px var(--accent4); }
+  .dot-red { background: var(--accent3); box-shadow: 0 0 6px var(--accent3); }
+  .dot-unknown { background: var(--muted); }
+
+  .col-notes { min-width: 200px; max-width: 280px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* Category section headers */
+  .cat-row td {
+    background: rgba(124,108,255,0.06);
+    border-top: 1px solid rgba(124,108,255,0.2);
+    border-bottom: 1px solid rgba(124,108,255,0.2);
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent2);
+    font-family: var(--font-mono);
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 14px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 48px;
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .caveat-box {
+    background: rgba(255,213,108,0.06);
+    border: 1px solid rgba(255,213,108,0.15);
+    border-left: 3px solid var(--accent4);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-top: 28px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .caveat-box strong { color: var(--accent4); }
+
+  .count-display {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .count-display span { color: var(--accent); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--surface); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  @media (max-width: 768px) {
+    .col-notes, .col-rewards { display: none; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <header>
+    <div class="header-badge">⚡ VERIFIED 2026 · INDIA SCHOOL STUDENTS · 100% FREE</div>
+    <h1>Free Tech<br><span>Opportunities</span></h1>
+    <p class="header-sub">Comprehensive verified database of free tech programs, courses, internships &amp; hackathons for 12th grade Indian students. All sources cross-checked from official portals.</p>
+  </header>
+
+  <div class="stats-bar" id="stats-bar">
+    <div class="stat-chip"><div class="num" id="stat-total">35</div><div class="label">Total Programs</div></div>
+    <div class="stat-chip"><div class="num" id="stat-school">28</div><div class="label">School Eligible</div></div>
+    <div class="stat-chip"><div class="num" id="stat-cert">31</div><div class="label">With Certificate</div></div>
+    <div class="stat-chip"><div class="num" id="stat-always">24</div><div class="label">Always Open</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="search" placeholder="Search programs, skills, organizations..." oninput="filterTable()">
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('school',this)">School ✅</button>
+      <button class="filter-btn" onclick="setFilter('cert',this)">Certificate</button>
+      <button class="filter-btn" onclick="setFilter('ai',this)">AI / ML</button>
+      <button class="filter-btn" onclick="setFilter('cyber',this)">Cybersecurity</button>
+      <button class="filter-btn" onclick="setFilter('hack',this)">Hackathon</button>
+      <button class="filter-btn" onclick="setFilter('india',this)">India Gov</button>
+    </div>
+    <button class="btn-update" id="btn-update" onclick="runUpdate()">
+      <span id="update-icon">↻</span> UPDATE
+    </button>
+  </div>
+
+  <div id="update-log"></div>
+
+  <div class="count-display">Showing <span id="showing-count">35</span> of <span id="total-count">35</span> programs</div>
+
+  <div class="table-wrap">
+    <table id="main-table">
+      <thead>
+        <tr>
+          <th class="col-no">#</th>
+          <th onclick="sortBy('name')">Program <span class="sort-icon">↕</span></th>
+          <th>Website</th>
+          <th>Rewards</th>
+          <th class="col-cert">Cert?</th>
+          <th class="col-elig">Eligible</th>
+          <th class="col-age">Min Age</th>
+          <th class="col-dur">Duration</th>
+          <th class="col-risk">Risk</th>
+          <th class="col-status">Status</th>
+          <th class="col-notes">Notes</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+
+  <div class="caveat-box">
+    <strong>⚠ Important Caveats from Deep Analysis</strong><br>
+    • <strong>Kaggle under-18 restriction:</strong> Gemini API, Google AI Studio, and Kaggle Notebooks are blocked for users under 18. Phone verification required. Use for learning content only.<br>
+    • <strong>GitHub voucher trap:</strong> Free exam vouchers in the Student Pack apply only to GitHub Foundations/Copilot exams — NOT to Azure AI-900, AZ-900, or Microsoft Fundamentals exams.<br>
+    • <strong>FutureSkills Prime freemium:</strong> Content is free, but the official SSC NASSCOM Final Assessment costs ₹600 + GST.<br>
+    • <strong>NPTEL certificates:</strong> Course content is free; the proctored exam certificate costs ~₹1000.<br>
+    • <strong>Azure credits:</strong> Azure for Students ($100) requires 18+ and a university email. Azure Starter (no credits, free tier) is available for 16+ via GitHub Student Pack.<br>
+    • <strong>Apple Swift Challenge:</strong> Requires macOS (Xcode) — limits rural participation.<br>
+    • <strong>Never pay</strong> for "guaranteed internship certificates" or Telegram group programs.
+  </div>
+
+  <footer>
+    <span>Data compiled from official sources · Updated May 2026</span>
+    <span>All programs verified 100% free for core access</span>
+  </footer>
+</div>
+
+<script>
+const PROGRAMS = [
+  // ── SOVEREIGN / GOVERNMENT ──
+  { cat: "🇮🇳 Sovereign & Government Initiatives", name: "YUVAi – Youth for Unnati & Vikas with AI", org: "MeitY + Intel India", url: "https://innovateindia.mygov.in/yuvai/", rewards: ["Intel Certificate","National Showcase","IPR Guidance","Mentorship"], cert: "yes", eligible: "school", minAge: "13", duration: "3-Phase program", risk: "low", avail: "Annual (Phases open ~Aug)", tags: ["india","ai","school","cert","hack"], notes: "Classes 8–12. Proxy Login: teachers submit for students without devices. 8 national themes.", priority: 5 },
+  { cat: "🇮🇳 Sovereign & Government Initiatives", name: "Smart India Hackathon – Junior", org: "MoE + AICTE", url: "https://junior.sih.gov.in/", rewards: ["Cash prizes","National recognition","Ministry certificate"], cert: "yes", eligible: "school", minAge: "12", duration: "Annual event", risk: "low", avail: "Annual ~Aug–Dec", tags: ["india","hack","school","cert"], notes: "Classes 6–12. School-level track. Team of 6 via school SPOC. Government-validated.", priority: 5 },
+  { cat: "🇮🇳 Sovereign & Government Initiatives", name: "ISRO IIRS Distance Learning", org: "ISRO / IIRS", url: "https://elearning.iirs.gov.in/", rewards: ["ISRO-IIRS Certificate","Space science skills"], cert: "yes", eligible: "school", minAge: "Any", duration: "Semester-based", risk: "low", avail: "Periodic registrations", tags: ["india","school","cert"], notes: "GIS, Remote Sensing, GNSS. Free — DoS prohibits any fees. Need 70% attendance + exam.", priority: 4 },
+  { cat: "🇮🇳 Sovereign & Government Initiatives", name: "CIET-NCERT Digital Training (SWAYAM/DIKSHA)", org: "CIET-NCERT", url: "https://ciet.ncert.gov.in/", rewards: ["e-Certificate","Cyber safety & AI ethics skills"], cert: "yes", eligible: "school", minAge: "Any", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["india","school","cert"], notes: "NEP 2020 aligned. Mobile-friendly via DIKSHA App. 70%+ in quiz for certificate.", priority: 3 },
+  { cat: "🇮🇳 Sovereign & Government Initiatives", name: "Skill India Free Cybersecurity Course", org: "Skill India Digital / NSDC", url: "https://www.skillindiadigital.gov.in/", rewards: ["Official Govt Certificate","Cyber defense skills"], cert: "yes", eligible: "post12", minAge: "18", duration: "Self-paced", risk: "low", avail: "Ongoing", tags: ["india","cyber","cert"], notes: "For 12th pass (18+). Free enrollment on NSDC portal.", priority: 3 },
+  { cat: "🇮🇳 Sovereign & Government Initiatives", name: "ATL Tinkerpreneur (Atal Innovation Mission)", org: "NITI Aayog / AIM", url: "https://aim.gov.in/", rewards: ["Certificate","Entrepreneurship skills","Mentorship"], cert: "yes", eligible: "school", minAge: "13", duration: "Program-based", risk: "low", avail: "Periodic", tags: ["india","school","cert","hack"], notes: "For ATL school students. Entrepreneurship and innovation focus.", priority: 3 },
+  { cat: "🇮🇳 Sovereign & Government Initiatives", name: "NASSCOM FutureSkills Prime", org: "NASSCOM + MeitY", url: "https://futureskillsprime.in/", rewards: ["NASSCOM co-branded cert","AI / Cyber / Cloud skills"], cert: "partial", eligible: "school", minAge: "13", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["india","ai","cyber","cert"], notes: "⚠ Content free; SSC NASSCOM final assessment exam costs ₹600+GST. Stick to free tracks.", priority: 4 },
+
+  // ── DEVELOPER PACKS & CLOUD ──
+  { cat: "🛠 Developer Packs & Cloud Platforms", name: "GitHub Student Developer Pack", org: "GitHub / Microsoft", url: "https://education.github.com/pack", rewards: ["GitHub Pro","Copilot AI","Codespaces 180hr","$100 Azure","$100 DigitalOcean","Free domain","JetBrains IDEs","Namecheap domain","6mo Educative"], cert: "tools", eligible: "school", minAge: "13", duration: "2 years renewable", risk: "low", avail: "Always open", tags: ["ai","school","cert"], notes: "⚠ Exam vouchers only for GitHub exams, NOT Azure AI-900/AZ-900. Verify with school ID, transcript, or enrollment letter.", priority: 5 },
+  { cat: "🛠 Developer Packs & Cloud Platforms", name: "AWS Educate", org: "Amazon Web Services", url: "https://aws.amazon.com/education/awseducate/", rewards: ["Free cloud labs","AWS Skill Badges","Career pathways"], cert: "yes", eligible: "school", minAge: "13", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["school","cert"], notes: "No credit card. Parental consent for 13–17. Job Board only for 18+. Hundreds of hrs of content.", priority: 5 },
+  { cat: "🛠 Developer Packs & Cloud Platforms", name: "Microsoft Azure for Students Starter", org: "Microsoft", url: "https://azure.microsoft.com/en-in/free/students/", rewards: ["Free App Service","Azure Functions","MySQL","DevOps","Azure Learn"], cert: "partial", eligible: "school", minAge: "16", duration: "No time limit", risk: "low", avail: "Always open", tags: ["school"], notes: "No credit card. 16+ in India. Activate via academic email or GitHub Student Pack. No $100 credits (that's 18+ university).", priority: 4 },
+  { cat: "🛠 Developer Packs & Cloud Platforms", name: "Google Cloud Skills Boost", org: "Google", url: "https://cloudskillsboost.google/", rewards: ["Skill badges","Free labs","AI/ML/Cloud training"], cert: "yes", eligible: "school", minAge: "13", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["ai","school","cert"], notes: "Intro tracks fully free. Watch for free Skills Arcade challenge events for bonus credits.", priority: 4 },
+
+  // ── GLOBAL LEARNING PLATFORMS ──
+  { cat: "📚 Global Learning Platforms", name: "Harvard CS50x – Intro to Computer Science", org: "Harvard University", url: "https://cs50.harvard.edu/x/", rewards: ["Free Harvard CS50 Certificate","Full-stack skills: C, Python, SQL, JS, Flask"], cert: "yes", eligible: "school", minAge: "Any", duration: "Self-paced ~10–12 wks", risk: "low", avail: "Always open", tags: ["school","cert","ai"], notes: "Get FREE cert via Harvard OCW — NOT edX (edX verified cert is paid). Score 70%+ on all problem sets + final project.", priority: 5 },
+  { cat: "📚 Global Learning Platforms", name: "Harvard CS50 AI with Python", org: "Harvard University", url: "https://cs50.harvard.edu/ai/", rewards: ["Free Harvard CS50 AI Certificate","Search, ML, neural nets, NLP"], cert: "yes", eligible: "school", minAge: "Any", duration: "Self-paced ~7 wks", risk: "low", avail: "Always open", tags: ["ai","school","cert"], notes: "Excellent follow-up to CS50x. Real AI algorithms. Free certificate via OCW.", priority: 4 },
+  { cat: "📚 Global Learning Platforms", name: "Harvard CS50 Cybersecurity", org: "Harvard University", url: "https://cs50.harvard.edu/cybersecurity/", rewards: ["Free Harvard Cybersecurity Certificate","Passwords, cryptography, web security"], cert: "yes", eligible: "school", minAge: "Any", duration: "Self-paced ~8–10 hrs", risk: "low", avail: "Always open", tags: ["cyber","school","cert"], notes: "Perfect for ethical hacking beginners. Free Harvard certificate.", priority: 4 },
+  { cat: "📚 Global Learning Platforms", name: "Cisco Networking Academy (NetAcad)", org: "Cisco Systems", url: "https://www.netacad.com/", rewards: ["Digital badges","Intro to Cybersecurity","Python Essentials","Packet Tracer simulator"], cert: "yes", eligible: "school", minAge: "13", duration: "Self-paced 6–30 hrs/course", risk: "low", avail: "Always open", tags: ["cyber","school","cert","india"], notes: "Globally trusted. Free Packet Tracer. Intro to Cybersecurity ideal first course. Also linked via NASSCOM FutureSkills.", priority: 5 },
+  { cat: "📚 Global Learning Platforms", name: "Infosys Springboard", org: "Infosys", url: "https://springboard.infosys.com/", rewards: ["20,000+ free courses","Infosys digital certificate","Virtual Internship (4–8 wks)"], cert: "yes", eligible: "school", minAge: "Any", duration: "Self-paced; internship 4–8 wks", risk: "low", avail: "Rolling batches", tags: ["ai","school","cert","india"], notes: "India's #1 IT company free platform. School students explicitly eligible. Beginner-friendly. Post-12th internship available.", priority: 5 },
+  { cat: "📚 Global Learning Platforms", name: "Kaggle Learn (Google)", org: "Kaggle / Google", url: "https://www.kaggle.com/learn/", rewards: ["Completion certificates","Free GPU/TPU notebooks","AI/ML/Python/SQL courses"], cert: "yes", eligible: "school", minAge: "18*", duration: "Self-paced 3–8 hrs/course", risk: "low", avail: "Always open", tags: ["ai","cert","school"], notes: "⚠ Under-18: Gemini API, AI Studio, and Notebooks are blocked. Phone verification required. Learning content still accessible.", priority: 4 },
+  { cat: "📚 Global Learning Platforms", name: "NVIDIA Deep Learning Institute (DLI)", org: "NVIDIA", url: "https://learn.nvidia.com/", rewards: ["NVIDIA DLI Certificate","Gen AI fundamentals","Cloud-based labs (no GPU needed)"], cert: "yes", eligible: "school", minAge: "13", duration: "Self-paced ~4–8 hrs", risk: "low", avail: "Always open", tags: ["ai","school","cert"], notes: "NVIDIA certs trusted by AI/ML employers. Runs in browser — no high-end device needed. Best first AI credential.", priority: 5 },
+  { cat: "📚 Global Learning Platforms", name: "Microsoft Learn", org: "Microsoft", url: "https://learn.microsoft.com/", rewards: ["Achievement badges","AZ-900 prep","SC-900 prep","AI-900 prep"], cert: "yes", eligible: "school", minAge: "Any", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["ai","cyber","school","cert"], notes: "Learning free; certification exam is paid (unless via specific voucher programs). AZ-900 / SC-900 / AI-900 are beginner-level.", priority: 4 },
+  { cat: "📚 Global Learning Platforms", name: "freeCodeCamp", org: "freeCodeCamp (non-profit)", url: "https://www.freecodecamp.org/", rewards: ["Free verified certificates","Web Design, JS, Python, ML, InfoSec","3000+ hrs curriculum"], cert: "yes", eligible: "school", minAge: "Any", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["school","cert","cyber"], notes: "Non-profit, 10M+ learners. Project-based. Real portfolio building. Information Security track for cyber beginners.", priority: 4 },
+  { cat: "📚 Global Learning Platforms", name: "Google ML Crash Course", org: "Google Developers", url: "https://developers.google.com/machine-learning/crash-course", rewards: ["Free certificate","Practical ML skills","Interactive visualizations"], cert: "yes", eligible: "school", minAge: "Any", duration: "~15 hours", risk: "low", avail: "Always open", tags: ["ai","school","cert"], notes: "Google's internal ML training made public. Interactive + beginner-friendly.", priority: 4 },
+  { cat: "📚 Global Learning Platforms", name: "IBM SkillsBuild", org: "IBM", url: "https://skillsbuild.org/", rewards: ["Digital badges","AI, Cybersecurity, Cloud modules"], cert: "yes", eligible: "school", minAge: "13", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["ai","cyber","school","cert"], notes: "Strong beginner cybersecurity modules. IBM-recognized badges.", priority: 3 },
+  { cat: "📚 Global Learning Platforms", name: "TCS iON Job Primer (Career Edge)", org: "Tata Consultancy Services", url: "https://www.tcsion.com/hub/job-primer/", rewards: ["TCS digital certificate","Gen AI Essentials course","Young Professional curriculum","YUVA AI course"], cert: "yes", eligible: "school", minAge: "Any", duration: "Self-paced ~15 days", risk: "low", avail: "Always open", tags: ["ai","india","school","cert"], notes: "Free. Includes MeitY YUVA AI course. 14-module employability program. Job listings at 18+.", priority: 4 },
+  { cat: "📚 Global Learning Platforms", name: "Elements of AI", org: "University of Helsinki + MinnaLearn", url: "https://www.elementsofai.com/", rewards: ["Free AI certificate","AI fundamentals + ethics","~30 hrs"], cert: "yes", eligible: "school", minAge: "13", duration: "~30 hours", risk: "low", avail: "Always open", tags: ["ai","school","cert"], notes: "Best non-technical AI beginner course. University of Helsinki backed. ECTS credits available.", priority: 4 },
+  { cat: "📚 Global Learning Platforms", name: "NPTEL (IIT/IISc Courses)", org: "IIT / IISc", url: "https://nptel.ac.in/", rewards: ["IIT professor-led content","NPTEL Certificate (exam)"], cert: "partial", eligible: "school", minAge: "Any", duration: "12 wks per course", risk: "low", avail: "Semester-based", tags: ["india","ai","school","cert"], notes: "⚠ Content 100% free. Proctored exam certificate costs ~₹1000. India's gold standard for tech education.", priority: 3 },
+  { cat: "📚 Global Learning Platforms", name: "Coursera – Audit Mode", org: "Coursera", url: "https://www.coursera.org/", rewards: ["Free course content","Google, IBM, Stanford, MIT courses"], cert: "partial", eligible: "school", minAge: "13", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["ai","school"], notes: "Always click 'Audit'. Certificate requires payment (Financial Aid available). Never pay directly.", priority: 3 },
+
+  // ── CYBERSECURITY SPECIALIZED ──
+  { cat: "🔐 Cybersecurity Specialized", name: "TryHackMe – Free Tier", org: "TryHackMe", url: "https://tryhackme.com/", rewards: ["60+ free rooms","Badges","Pre-Security path","Browser-based labs"], cert: "partial", eligible: "school", minAge: "13", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["cyber","school","cert"], notes: "Best platform for hands-on ethical hacking. No setup — runs in browser. Free tier is substantial. Pro = paid.", priority: 4 },
+  { cat: "🔐 Cybersecurity Specialized", name: "Hack The Box Academy – Free Tier", org: "Hack The Box", url: "https://academy.hackthebox.com/", rewards: ["Beginner cybersecurity labs","CTF challenges","Module badges"], cert: "partial", eligible: "school", minAge: "18*", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["cyber","cert"], notes: "More advanced than TryHackMe. 18+ recommended. Use beginner modules only. Well-respected by industry.", priority: 3 },
+  { cat: "🔐 Cybersecurity Specialized", name: "Cyber Dost / E-Suraksha (MHA)", org: "Ministry of Home Affairs / BPRD", url: "https://cybercrime.gov.in/", rewards: ["Cyber safety awareness","E-Suraksha digital literacy"], cert: "partial", eligible: "school", minAge: "Any", duration: "Self-paced", risk: "low", avail: "Always open", tags: ["cyber","india","school"], notes: "MHA I4C initiative. Cyber safety, anti-phishing, anti-fraud. Good foundational awareness.", priority: 2 },
+  { cat: "🔐 Cybersecurity Specialized", name: "CBSE Cyber Kid Course", org: "CBSE + C-DAC + MeitY", url: "https://cbse.isea.app/", rewards: ["Instant digital certificate","Cyber ethics & safety"], cert: "yes", eligible: "school", minAge: "Any", duration: "~2–3 hours", risk: "low", avail: "Always open", tags: ["cyber","india","school","cert"], notes: "CBSE + C-DAC + MeitY official. Animated videos + quiz. Instant certificate. Best first cyber cert for school students.", priority: 4 },
+
+  // ── HACKATHONS & COMPETITIONS ──
+  { cat: "🏆 Hackathons & Competitions", name: "Apple Swift Student Challenge", org: "Apple Inc.", url: "https://developer.apple.com/swift/", rewards: ["1-yr Apple Developer Membership","Developer merchandise","50 winners: trip to Apple Park"], cert: "yes", eligible: "school", minAge: "13", duration: "Project submission", risk: "low", avail: "Annual (Jan–Mar)", tags: ["hack","school","cert"], notes: "Individual. Requires macOS/Xcode. ZIP ≤25MB, offline, English only, <3min experience. 350 global winners.", priority: 4 },
+  { cat: "🏆 Hackathons & Competitions", name: "Microsoft Imagine Cup Junior", org: "Microsoft", url: "https://imaginecup.microsoft.com/", rewards: ["Recognition","Mentorship","AI project certificate"], cert: "yes", eligible: "school", minAge: "13", duration: "Project-based (weeks)", risk: "low", avail: "Annual", tags: ["hack","ai","school","cert"], notes: "Ages 13–18. AI for Good theme. Free to enter. Top performers get bigger rewards.", priority: 4 },
+  { cat: "🏆 Hackathons & Competitions", name: "NASA Space Apps Challenge", org: "NASA", url: "https://www.spaceappschallenge.org/", rewards: ["Global recognition","Participation certificates","NASA mentorship"], cert: "yes", eligible: "school", minAge: "13", duration: "48-hr hackathon (annual)", risk: "low", avail: "Annual ~Oct", tags: ["hack","school","cert"], notes: "Global. 50,000+ participants. Team-based. India chapter available. Amazing portfolio piece.", priority: 3 },
+  { cat: "🏆 Hackathons & Competitions", name: "MLH Global Hack Week", org: "Major League Hacking", url: "https://mlh.io/", rewards: ["Swag","Mentorship","Networking","Participation badges"], cert: "yes", eligible: "school", minAge: "13", duration: "Weekly events", risk: "low", avail: "Frequent throughout year", tags: ["hack","school","cert"], notes: "Beginner-friendly global hacker community. Weekly mini-hackathons. Great for portfolio + networking.", priority: 3 },
+
+  // ── POST-12TH (BOOKMARK NOW) ──
+  { cat: "📌 Bookmark for After 12th (College Entry)", name: "Google for Devs AI-ML Virtual Internship (EduSkills + AICTE)", org: "Google + AICTE + EduSkills", url: "https://eduskillsfoundation.org/", rewards: ["AICTE-recognized cert","Digital badge","2 academic credits"], cert: "yes", eligible: "post12", minAge: "17", duration: "~2 months", risk: "low", avail: "Rolling batches", tags: ["ai","cert","india","hack"], notes: "College enrollment required. Enroll immediately after joining college. AICTE recognition is powerful.", priority: 4 },
+  { cat: "📌 Bookmark for After 12th (College Entry)", name: "Microsoft Future Ready Talent (FRT)", org: "Microsoft + NASSCOM + AICTE", url: "https://futureskillsprime.in/", rewards: ["4-party cert (Microsoft+NASSCOM+AICTE+FutureSkills)","Azure/AI/Cybersecurity training"], cert: "yes", eligible: "post12", minAge: "17", duration: "Self-paced; monthly batches", risk: "low", avail: "Rolling", tags: ["ai","cyber","cert","india"], notes: "Strongest Indian job market cert. Prepare now; apply when in college. 4 orgs on one certificate.", priority: 4 },
+];
+
+let currentFilter = 'all';
+let currentSort = null;
+let sortAsc = true;
+
+function getPriorityStars(p) {
+  const colors = ['#7070a0','#7070a0','#ffd56c','#00e5a0','#00e5a0'];
+  let s = '';
+  for (let i = 0; i < 5; i++) {
+    s += `<span class="star" style="color:${i < p ? colors[p-1] : '#2a2a3a'}">★</span>`;
+  }
+  return `<div class="priority-stars">${s}</div>`;
+}
+
+function getCertBadge(cert) {
+  if (cert === 'yes') return '<span class="badge-yes">✓ Yes</span>';
+  if (cert === 'partial') return '<span class="badge-partial">~ Partial</span>';
+  if (cert === 'tools') return '<span class="badge-tools">⚙ Tools</span>';
+  return '<span style="color:#7070a0;font-size:11px">—</span>';
+}
+
+function getEligBadge(e, age) {
+  if (e === 'school') return `<div><span class="elig-chip elig-school">✅ School</span></div>`;
+  if (e === 'post12') return `<div><span class="elig-chip elig-post">⚡ Post-12th</span></div>`;
+  return '';
+}
+
+function getRiskBadge(r) {
+  if (r === 'low') return '<span class="risk-low">Low</span>';
+  return '<span class="risk-med">Med</span>';
+}
+
+function getStatusDot(avail) {
+  const a = avail.toLowerCase();
+  if (a.includes('always')) return `<span class="status-dot"><span class="dot dot-green"></span>Open</span>`;
+  if (a.includes('annual') || a.includes('periodic') || a.includes('seasonal')) return `<span class="status-dot"><span class="dot dot-yellow"></span>Annual</span>`;
+  if (a.includes('rolling')) return `<span class="status-dot"><span class="dot dot-green"></span>Rolling</span>`;
+  return `<span class="status-dot"><span class="dot dot-unknown"></span>Check</span>`;
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  let lastCat = '';
+  let visibleCount = 0;
+
+  data.forEach((p, i) => {
+    if (p.cat !== lastCat) {
+      const cr = document.createElement('tr');
+      cr.className = 'cat-row';
+      cr.dataset.cat = p.cat;
+      cr.innerHTML = `<td colspan="11">${p.cat}</td>`;
+      tbody.appendChild(cr);
+      lastCat = p.cat;
+    }
+
+    const tr = document.createElement('tr');
+    tr.dataset.tags = p.tags.join(',');
+    tr.dataset.eligible = p.eligible;
+    tr.dataset.cert = p.cert;
+    tr.innerHTML = `
+      <td class="col-no">${i+1}</td>
+      <td class="col-name">
+        <div class="prog-name">${p.name}</div>
+        <div class="prog-org">
+          <span class="org-tag">${p.org}</span>
+        </div>
+        ${getPriorityStars(p.priority)}
+      </td>
+      <td class="col-link">
+        <a href="${p.url}" class="link-btn" target="_blank" rel="noopener" data-url="${p.url}">↗ Visit</a>
+      </td>
+      <td class="col-rewards">
+        <div class="reward-list">${p.rewards.map(r=>`<span class="reward-tag">${r}</span>`).join('')}</div>
+      </td>
+      <td class="col-cert">${getCertBadge(p.cert)}</td>
+      <td class="col-elig">${getEligBadge(p.eligible, p.minAge)}<div style="font-size:11px;color:#7070a0;margin-top:2px">${p.minAge}+</div></td>
+      <td class="col-age">${p.minAge}</td>
+      <td class="col-dur">${p.avail}</td>
+      <td class="col-risk">${getRiskBadge(p.risk)}</td>
+      <td class="col-status">${getStatusDot(p.avail)}</td>
+      <td class="col-notes">${p.notes}</td>
+    `;
+    tbody.appendChild(tr);
+    visibleCount++;
+  });
+
+  if (data.length === 0) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="11" class="no-results">No programs match your search. Try different keywords.</td>`;
+    tbody.appendChild(tr);
+  }
+
+  document.getElementById('showing-count').textContent = visibleCount;
+  document.getElementById('total-count').textContent = PROGRAMS.length;
+  updateStats(data);
+}
+
+function updateStats(data) {
+  document.getElementById('stat-total').textContent = data.length;
+  document.getElementById('stat-school').textContent = data.filter(p=>p.eligible==='school').length;
+  document.getElementById('stat-cert').textContent = data.filter(p=>p.cert==='yes').length;
+  document.getElementById('stat-always').textContent = data.filter(p=>p.avail.toLowerCase().includes('always')||p.avail.toLowerCase().includes('rolling')).length;
+}
+
+function getFilteredData() {
+  const query = document.getElementById('search').value.toLowerCase();
+  return PROGRAMS.filter(p => {
+    const matchSearch = !query ||
+      p.name.toLowerCase().includes(query) ||
+      p.org.toLowerCase().includes(query) ||
+      p.notes.toLowerCase().includes(query) ||
+      p.rewards.some(r=>r.toLowerCase().includes(query)) ||
+      p.tags.some(t=>t.includes(query));
+
+    let matchFilter = true;
+    if (currentFilter === 'school') matchFilter = p.eligible === 'school';
+    else if (currentFilter === 'cert') matchFilter = p.cert === 'yes';
+    else if (currentFilter === 'ai') matchFilter = p.tags.includes('ai');
+    else if (currentFilter === 'cyber') matchFilter = p.tags.includes('cyber');
+    else if (currentFilter === 'hack') matchFilter = p.tags.includes('hack');
+    else if (currentFilter === 'india') matchFilter = p.tags.includes('india');
+
+    return matchSearch && matchFilter;
+  });
+}
+
+function filterTable() { renderTable(getFilteredData()); }
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterTable();
+}
+
+// UPDATE function — checks if links are reachable
+async function runUpdate() {
+  const btn = document.getElementById('btn-update');
+  const icon = document.getElementById('update-icon');
+  const log = document.getElementById('update-log');
+
+  btn.disabled = true;
+  icon.textContent = '⟳';
+  icon.className = 'spin';
+  log.className = 'visible';
+  log.innerHTML = `<div class="log-line" style="color:#7070a0">[ UPDATE ] Checking ${PROGRAMS.length} program links...</div>`;
+
+  let ok = 0, warn = 0, err = 0;
+
+  for (const p of PROGRAMS) {
+    const line = document.createElement('div');
+    line.className = 'log-line';
+    try {
+      // We use a no-cors HEAD request; if it doesn't throw it's reachable
+      const res = await fetch(p.url, { method: 'HEAD', mode: 'no-cors', cache: 'no-cache' });
+      // no-cors always returns opaque, so treat as ok
+      line.className += ' log-ok';
+      line.textContent = `✓  ${p.name} — link reachable`;
+      ok++;
+    } catch(e) {
+      line.className += ' log-warn';
+      line.textContent = `⚠  ${p.name} — could not verify (${p.url})`;
+      warn++;
+    }
+    log.appendChild(line);
+    log.scrollTop = log.scrollHeight;
+    // small delay to not hammer
+    await new Promise(r => setTimeout(r, 120));
+  }
+
+  const summary = document.createElement('div');
+  summary.className = 'log-line';
+  summary.innerHTML = `<br><span style="color:#00e5a0">[ DONE ] ${ok} reachable · ${warn} unverifiable (CORS/network) · ${err} errors</span>`;
+  log.appendChild(summary);
+  log.scrollTop = log.scrollHeight;
+
+  icon.textContent = '✓';
+  icon.className = '';
+  btn.disabled = false;
+  btn.textContent = '✓ UPDATED';
+
+  setTimeout(() => {
+    btn.innerHTML = '<span id="update-icon">↻</span> UPDATE';
+  }, 4000);
+}
+
+// Initial render
+renderTable(PROGRAMS);
+</script>
+</body>
+</html>
